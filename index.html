@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Álom Otthon Mobilház</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f1f5f9; }
+    .font-serif { font-family: 'Playfair Display', serif; }
+    .group-hover\:scale-110:hover { transform: scale(1.1); }
+    .transition-all { transition: all 0.3s ease; }
+
+    /* Allow clicks to pass through the gallery overlay so images receive clicks */
+    .group > .absolute.inset-0 { pointer-events: none; }
+    .group > .absolute.inset-0 * { pointer-events: auto; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-900 pt-20">
+
+  <!-- Header / Navigation -->
+  <nav class="fixed inset-x-0 top-0 z-50">
+    <div class="container mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="text-white font-serif text-2xl font-bold">Álom Otthon</a>
+      <div class="hidden md:flex items-center gap-6">
+        <a href="#" class="text-gray-300 hover:text-white">Főoldal</a>
+        <a href="#gallery" class="text-gray-300 hover:text-white">Galéria</a>
+        <a href="#contact" class="text-gray-300 hover:text-white">Kérjen ajánlatot</a>
+        <a href="tel:+36201234567" class="bg-red-500 text-white px-4 py-2 rounded-full">Hívjon most</a>
+      </div>
+      <button id="mobileMenuBtn" class="md:hidden text-gray-300">
+        <lucide-icon name="menu" class="w-6 h-6"></lucide-icon>
+      </button>
+    </div>
+    <div id="mobileMenu" class="md:hidden bg-slate-900/95 backdrop-blur-sm py-4 hidden">
+      <div class="container mx-auto px-6 flex flex-col gap-4">
+        <a href="#" class="text-white">Főoldal</a>
+        <a href="#gallery" class="text-white">Galéria</a>
+        <a href="#contact" class="text-white">Kérjen ajánlatot</a>
+        <a href="tel:+36201234567" class="text-white">Hívás</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <div class="absolute inset-0 bg-cover bg-center bg-no-repeat" style="background-image: url('assets/H40b999118c934da288fbb12c278bd93do.png');">
+      <div class="absolute inset-0 bg-slate-900/85"></div>
+    </div>
+    <div class="relative z-10 container mx-auto px-6 text-center">
+      <div class="inline-flex items-center gap-2 bg-yellow-500/20 border border-yellow-500/30 rounded-full px-6 py-2 mb-8">
+        <span class="text-yellow-400 text-sm font-medium">Prémium minőség • 37 m² • 2 hálószoba</span>
+      </div>
+      <h1 class="text-5xl md:text-7xl font-serif font-bold text-white mb-4">Álom otthon</h1>
+      <p class="text-2xl md:text-3xl text-yellow-400 font-semibold mb-4">Mobilház</p>
+      <p class="text-lg md:text-xl text-gray-300 mb-12 max-w-2xl mx-auto">Praktikus és sokoldalú lakhatási megoldás</p>
+      <div class="flex items-center justify-center gap-2 mb-8">
+        <lucide-icon name="truck" class="text-red-400 w-5 h-5"></lucide-icon>
+        <p class="text-red-400 font-semibold text-lg">Szállítás és telepítés az árban!</p>
+      </div>
+      <div class="inline-block bg-slate-800/60 backdrop-blur-sm border-2 border-yellow-500 rounded-2xl p-6 mb-12 max-w-md">
+        <h3 class="text-yellow-400 font-bold text-xl mb-4">Ajándék csomag!</h3>
+        <div class="space-y-3 text-left">
+          <div class="flex items-start gap-3">
+            <lucide-icon name="check" class="text-yellow-400 w-5 h-5 mt-0.5"></lucide-icon>
+            <span class="text-white">Hűtő-fűtő 3,5 kWh klíma</span>
+          </div>
+          <div class="flex items-start gap-3">
+            <lucide-icon name="check" class="text-yellow-400 w-5 h-5 mt-0.5"></lucide-icon>
+            <span class="text-white">500.000 Ft értékű bútorok</span>
+          </div>
+        </div>
+      </div>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#contact" class="inline-flex items-center justify-center bg-red-500 hover:bg-red-600 text-white font-semibold px-8 py-6 text-lg rounded-full transition-all duration-300 hover:scale-105">KÉRJEN ÁRAJÁNLATOT!</a>
+        <button class="border-2 border-yellow-500 text-yellow-400 hover:bg-yellow-500 hover:text-slate-900 font-semibold px-8 py-6 text-lg rounded-full transition-all duration-300 hover:scale-105">
+          <lucide-icon name="phone" class="w-5 h-5 mr-2"></lucide-icon>
+          HÍVJON MOST!
+        </button>
+      </div>
+      <!-- Hero: nagyítás gomb és rejtett nyitó kép -->
+      <div class="mt-4">
+        <button id="openHeroImg" class="inline-flex items-center gap-2 text-sm text-yellow-400 hover:underline bg-slate-800/40 px-4 py-2 rounded">
+          <lucide-icon name="maximize" class="w-4 h-4"></lucide-icon>
+          Nagyobb kép
+        </button>
+        <img id="heroOpenImg" src="assets/H40b999118c934da288fbb12c278bd93do.png" class="hidden openable" alt="Hero nagy kép">
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="py-20 bg-gradient-to-b from-slate-900 to-slate-800">
+    <div class="container">
+      <div class="inline-flex items-center gap-2 bg-slate-800 border border-slate-700 rounded-full px-6 py-2 mb-8">
+        <span class="text-yellow-400 text-sm font-medium">Prémium kivitel • 37 m²</span>
+      </div>
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <h2 class="text-4xl md:text-5xl font-serif font-bold text-white mb-6">Bővíthető mobilház</h2>
+          <p class="text-gray-300 text-lg mb-6 leading-relaxed">A bővíthető PRÉMIUM mobilház egy jól felszerelt, mégis megfizethető hordozható bővíthető mobilház.</p>
+          <p class="text-gray-300 text-lg mb-6 leading-relaxed">Kiváló minőségű anyagokból készült, tágas konyhával, hangulatos fürdőszobával és luxus kivitelezéssel. Fokozott szigetelése kiemelkedő kényelmet biztosít, míg a teljes szélességű zuhanyzó egy kis kényeztetést ad.</p>
+          <p class="text-gray-300 text-lg mb-8 leading-relaxed">Tökéletes választás irodának vagy kis családok számára, akik ideiglenes életteret, nyaralót keresnek.</p>
+          <div class="bg-slate-900/50 border-l-4 border-yellow-500 rounded-lg p-6 mb-8">
+            <h3 class="text-xl font-bold text-white mb-4">A 37 m²-es mobilházban:</h3>
+            <div class="grid grid-cols-2 gap-4">
+              <div class="flex items-center gap-2">
+                <lucide-icon name="bed" class="text-red-400 w-5 h-5"></lucide-icon>
+                <span class="text-white">2 hálószoba</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <lucide-icon name="home" class="text-red-400 w-5 h-5"></lucide-icon>
+                <span class="text-white">Nappali</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <lucide-icon name="chef-hat" class="text-red-400 w-5 h-5"></lucide-icon>
+                <span class="text-white">Konyha</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <lucide-icon name="bath" class="text-red-400 w-5 h-5"></lucide-icon>
+                <span class="text-white">Fürdőszoba</span>
+              </div>
+            </div>
+          </div>
+          <div class="bg-slate-800 border border-slate-700 rounded-xl p-6 mb-6">
+            <h3 class="text-yellow-400 font-bold text-lg mb-4">AJÁNDÉK a házhoz:</h3>
+            <div class="space-y-3">
+              <div class="flex items-start gap-3">
+                <lucide-icon name="check" class="text-yellow-400 w-5 h-5 mt-0.5"></lucide-icon>
+                <span class="text-white">Hűtő-fűtő 3,5 kWh klíma</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <lucide-icon name="check" class="text-yellow-400 w-5 h-5 mt-0.5"></lucide-icon>
+                <span class="text-white">500.000 Ft értékű bútorok</span>
+              </div>
+            </div>
+          </div>
+          <div class="bg-slate-800 border border-slate-700 rounded-xl p-6">
+            <h3 class="text-yellow-400 font-bold text-lg mb-4">Szállítás és telepítés:</h3>
+            <p class="text-gray-300 leading-relaxed">Az árban benne foglaltatik a szállítás és a teljes telepítés!</p>
+            <p class="text-gray-300 leading-relaxed mt-3">Minden ház 95%-os készültségi fokon érkezik az Önhöz, előre elkészített vízvezetékekkel, vezetékekkel, és teljesen felszerelt, kész fürdőszobával és konyhával az Ön kényelme érdekében.</p>
+          </div>
+        </div>
+        <div class="relative">
+          <div class="relative rounded-2xl overflow-hidden shadow-2xl">
+            <img src="assets/H247a4a6e649b44f7903d5d724deabf28c.jpg" alt="Mobilház belső tér" class="w-full h-auto openable">
+          </div>
+          <div class="absolute bottom-6 right-6 bg-white rounded-xl shadow-2xl p-6">
+            <div class="grid grid-cols-3 gap-6">
+              <div class="text-center">
+                <div class="text-3xl font-bold text-red-500">37 m²</div>
+                <div class="text-xs text-gray-600 mt-1">ALAPTERÜLET</div>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl font-bold text-red-500">95%</div>
+                <div class="text-xs text-gray-600 mt-1">KÉSZ</div>
+              </div>
+              <div class="text-center">
+                <div class="text-3xl font-bold text-red-500">2</div>
+                <div class="text-xs text-gray-600 mt-1">HÁLÓSZOBA</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="py-20 bg-slate-900">
+    <div class="container">
+      <h2 class="text-4xl md:text-5xl font-serif font-bold text-white text-center mb-16">Fő jellemzők</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Feature items -->
+        <div class="group bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl p-8 hover:border-yellow-500 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-yellow-500/20">
+          <div class="flex flex-col items-center text-center">
+            <div class="w-16 h-16 rounded-full bg-yellow-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+              <lucide-icon name="maximize" class="w-8 h-8 text-slate-900"></lucide-icon>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">37 m² alapterület</h3>
+            <p class="text-gray-400">Tágas belső tér a kényelemért</p>
+          </div>
+        </div>
+
+        <div class="group bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl p-8 hover:border-yellow-500 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-yellow-500/20">
+          <div class="flex flex-col items-center text-center">
+            <div class="w-16 h-16 rounded-full bg-red-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+              <lucide-icon name="truck" class="w-8 h-8 text-white"></lucide-icon>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Szállítás és telepítés</h3>
+            <p class="text-gray-400">Teljes telepítés és szállítás benne az árban</p>
+          </div>
+        </div>
+
+        <div class="group bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl p-8 hover:border-yellow-500 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-yellow-500/20">
+          <div class="flex flex-col items-center text-center">
+            <div class="w-16 h-16 rounded-full bg-yellow-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+              <lucide-icon name="check" class="w-8 h-8 text-slate-900"></lucide-icon>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Prémium anyagok</h3>
+            <p class="text-gray-400">Magas színvonalú kivitelezés és tartós anyagok</p>
+          </div>
+        </div>
+
+        <div class="group bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl p-8 hover:border-yellow-500 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-yellow-500/20">
+          <div class="flex flex-col items-center text-center">
+            <div class="w-16 h-16 rounded-full bg-yellow-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+              <lucide-icon name="thermometer" class="w-8 h-8 text-slate-900"></lucide-icon>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Kiváló szigetelés</h3>
+            <p class="text-gray-400">Energia- és hangszigetelt megoldások a komfortért</p>
+          </div>
+        </div>
+
+        <div class="group bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl p-8 hover:border-yellow-500 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-yellow-500/20">
+          <div class="flex flex-col items-center text-center">
+            <div class="w-16 h-16 rounded-full bg-red-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+              <lucide-icon name="clock" class="w-8 h-8 text-white"></lucide-icon>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Gyors telepítés</h3>
+            <p class="text-gray-400">Rövid határidők és gyors kiszállítás</p>
+          </div>
+        </div>
+
+        <div class="group bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl p-8 hover:border-yellow-500 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-yellow-500/20">
+          <div class="flex flex-col items-center text-center">
+            <div class="w-16 h-16 rounded-full bg-yellow-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+              <lucide-icon name="plug" class="w-8 h-8 text-slate-900"></lucide-icon>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Teljes felszereltség</h3>
+            <p class="text-gray-400">Konyha és fürdő teljesen felszerelve</p>
+          </div>
+        </div>
+
+        <div class="group bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl p-8 hover:border-yellow-500 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-yellow-500/20">
+          <div class="flex flex-col items-center text-center">
+            <div class="w-16 h-16 rounded-full bg-yellow-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+              <lucide-icon name="sun" class="w-8 h-8 text-slate-900"></lucide-icon>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Fényes terek</h3>
+            <p class="text-gray-400">Nagy ablakok és jó megvilágítás</p>
+          </div>
+        </div>
+
+        <div class="group bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl p-8 hover:border-yellow-500 transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-yellow-500/20">
+          <div class="flex flex-col items-center text-center">
+            <div class="w-16 h-16 rounded-full bg-red-500 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+              <lucide-icon name="shield-check" class="w-8 h-8 text-white"></lucide-icon>
+            </div>
+            <h3 class="text-xl font-bold text-white mb-2">Biztonság és garancia</h3>
+            <p class="text-gray-400">Műszaki garancia és megbízható kivitelezés</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="py-20 bg-gradient-to-b from-slate-800 to-slate-900">
+    <div class="container">
+      <h2 class="text-4xl md:text-5xl font-serif font-bold text-white text-center mb-16">Galéria</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+        <div class="group relative aspect-square overflow-hidden rounded-xl cursor-pointer">
+          <img src="assets/H153616f028cb435f87ec8ea8cb4ff343b.png" alt="Konyha" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-110 openable">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <p class="text-white font-semibold text-lg">Konyha</p>
+            </div>
+          </div>
+        </div>
+        <div class="group relative aspect-square overflow-hidden rounded-xl cursor-pointer">
+          <img src="assets/H160bd5786bbf48f199bf2433d2c2be988.jpeg" alt="Praktikus nappali" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-110 openable">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <p class="text-white font-semibold text-lg">Nappali</p>
+            </div>
+          </div>
+        </div>
+        <div class="group relative aspect-square overflow-hidden rounded-xl cursor-pointer">
+          <img src="assets/He1f2465824fc4aa3a6bef67696e0b71f5.jpeg" alt="Konyha munkalap" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-110 openable">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <p class="text-white font-semibold text-lg">Sütő és főzőlap</p>
+            </div>
+          </div>
+        </div>
+        <div class="group relative aspect-square overflow-hidden rounded-xl cursor-pointer">
+          <img src="assets/H1d6237e82f794ce48855de66662d3971p.png" alt="Mosogató" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-110 openable">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <p class="text-white font-semibold text-lg">Konyhai részlet</p>
+            </div>
+          </div>
+        </div>
+        <div class="group relative aspect-square overflow-hidden rounded-xl cursor-pointer">
+          <img src="assets/He3314d82230e4c38a2638501bad98df4A.jpg" alt="Nappali bútorok" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-110 openable">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <p class="text-white font-semibold text-lg">Nappali</p>
+            </div>
+          </div>
+        </div>
+        <div class="group relative aspect-square overflow-hidden rounded-xl cursor-pointer">
+          <img src="assets/He34ef963870f4825bc823ac1cf93db4dF.jpg" alt="Ülőgarnitúra" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-110 openable">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <p class="text-white font-semibold text-lg">Nappali</p>
+            </div>
+          </div>
+        </div>
+        <div class="group relative aspect-square overflow-hidden rounded-xl cursor-pointer">
+          <img src="assets/H7db2c8b87846479489bc3569acd38b4d1.jpg" alt="Hálószoba" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-110 openable">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <p class="text-white font-semibold text-lg">Hálószoba</p>
+            </div>
+          </div>
+        </div>
+        <div class="group relative aspect-square overflow-hidden rounded-xl cursor-pointer">
+          <img src="assets/H84c7d05a45f447a58a5c187bd8b052acf.jpg" alt="Gardrób" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-110 openable">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <p class="text-white font-semibold text-lg">Hálószoba</p>
+            </div>
+          </div>
+        </div>
+        <div class="group relative aspect-square overflow-hidden rounded-xl cursor-pointer">
+          <img src="assets/H8bad9de7f32841eab9254f745124f821m.jpg" alt="Hálószoba 2" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-110 openable">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <p class="text-white font-semibold text-lg">Hálószoba</p>
+            </div>
+          </div>
+        </div>
+        <div class="group relative aspect-square overflow-hidden rounded-xl cursor-pointer">
+          <img src="assets/Hf5b84dc654f54d0696921311460c36d0E.jpg" alt="Fürdőszoba" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-110 openable">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <p class="text-white font-semibold text-lg">Fürdőszoba</p>
+            </div>
+          </div>
+        </div>
+        <div class="group relative aspect-square overflow-hidden rounded-xl cursor-pointer">
+          <img src="assets/floorplan1.jpg" alt="Alaprajz" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-110 openable">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <p class="text-white font-semibold text-lg">Alaprajz</p>
+            </div>
+          </div>
+        </div>
+        <div class="group relative aspect-square overflow-hidden rounded-xl cursor-pointer">
+          <img src="assets/Hc33b6a945e00421382a9032ccc1c9494r.jpeg" alt="Kültéri nézet" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-110 openable">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <p class="text-white font-semibold text-lg">Kültéri nézet</p>
+            </div>
+          </div>
+        </div>
+        <div class="group relative aspect-square overflow-hidden rounded-xl cursor-pointer">
+          <img src="assets/H42c6e8176722414088405a051d67c5a09.png" alt="Kültéri nézet 2" class="w-full h-full object-cover transition-all duration-500 group-hover:scale-110 openable">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div class="absolute bottom-0 left-0 right-0 p-4">
+              <p class="text-white font-semibold text-lg">Kültéri nézet</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 bg-slate-900">
+    <div class="container">
+      <h2 class="text-4xl md:text-5xl font-serif font-bold text-white text-center mb-4">Kérjen ajánlatot</h2>
+      <p class="text-gray-300 text-center text-lg mb-12 max-w-3xl mx-auto">Érdekli a 37 m²-es bővíthető mobilházunk 2 hálószobával? Töltse ki az űrlapot, és hamarosan felvesszük Önnel a kapcsolatot!</p>
+      <div class="grid lg:grid-cols-2 gap-12">
+        <!-- Bal oldal -->
+        <div class="space-y-8">
+          <!-- Ajándék csomag -->
+          <!-- ... -->
+        </div>
+        <!-- Jobb oldal: Form -->
+        <div class="bg-slate-800/50 backdrop-blur-sm border border-slate-700 rounded-xl p-8">
+          <form action="https://formspree.io/f/mykpbndb" method="POST" class="space-y-6">
+              <input type="hidden" name="_to" value="kiss.gyorgy.adam.hu@gmail.com">
+            <input type="hidden" name="_replyto" value="">
+            <input type="hidden" name="_subject" value="Új ajánlatkérés - Mobilház">
+            <input type="hidden" name="_language" value="hu">
+            <input type="hidden" name="_gotcha" value="" aria-hidden="true" style="display:none">
+            <div>
+              <label class="text-sm font-medium leading-none text-white mb-2 block">Név <span class="text-red-400">*</span></label>
+              <input name="name" required placeholder="Az Ön neve" type="text" class="flex h-9 w-full rounded-md border px-3 py-1 text-sm shadow-sm bg-slate-900 border-slate-600 text-white focus:border-yellow-500 focus:ring-yellow-500 transition-all">
+            </div>
+            <div>
+              <label class="text-sm font-medium leading-none text-white mb-2 block">Email <span class="text-red-400">*</span></label>
+              <input name="email" required placeholder="pelda@email.com" type="email" class="flex h-9 w-full rounded-md border px-3 py-1 text-sm shadow-sm bg-slate-900 border-slate-600 text-white focus:border-yellow-500 focus:ring-yellow-500 transition-all">
+            </div>
+            <div>
+              <label class="text-sm font-medium leading-none text-white mb-2 block">Telefonszám <span class="text-red-400">*</span></label>
+              <input name="phone" required placeholder="+36 20 123 4567" type="tel" class="flex h-9 w-full rounded-md border px-3 py-1 text-sm shadow-sm bg-slate-900 border-slate-600 text-white focus:border-yellow-500 focus:ring-yellow-500 transition-all">
+            </div>
+            <div>
+              <label class="text-sm font-medium leading-none text-white mb-2 block">Üzenet</label>
+              <textarea name="message" rows="4" placeholder="Írja le kérdését vagy megjegyzését..." class="flex min-h-[60px] w-full rounded-md border px-3 py-2 text-sm shadow-sm bg-slate-900 border-slate-600 text-white focus:border-yellow-500 focus:ring-yellow-500 transition-all"></textarea>
+            </div>
+            <button type="submit" class="inline-flex items-center justify-center whitespace-nowrap focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 shadow h-10 bg-red-500 hover:bg-red-600 text-white font-semibold px-8 py-6 text-lg rounded-full transition-all duration-300 hover:scale-105 w-full">Ajánlatkérés küldése</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 py-6 border-t border-slate-800">
+    <div class="container">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <p class="text-gray-400 text-sm">© 2026 Meron Trade Kft. Minden jog fenntartva.</p>
+        <a href="https://app.emergent.sh/?utm_source=emergent-badge" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 text-gray-400 hover:text-yellow-400 transition-colors text-sm">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+          </svg>
+          Made with Emergent
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 bg-black/80 hidden items-center justify-center z-50 p-6">
+    <button id="lightboxClose" class="absolute top-6 right-6 text-white"><lucide-icon name="x" class="w-8 h-8"></lucide-icon></button>
+
+    <button id="lightboxPrev" class="absolute left-6 top-1/2 -translate-y-1/2 text-white bg-slate-800/40 hover:bg-slate-800/60 rounded-full w-12 h-12 flex items-center justify-center">
+      <lucide-icon name="chevron-left" class="w-6 h-6"></lucide-icon>
+    </button>
+    <button id="lightboxNext" class="absolute right-6 top-1/2 -translate-y-1/2 text-white bg-slate-800/40 hover:bg-slate-800/60 rounded-full w-12 h-12 flex items-center justify-center">
+      <lucide-icon name="chevron-right" class="w-6 h-6"></lucide-icon>
+    </button>
+
+    <div class="max-w-[90%] max-h-[90%] text-center">
+      <img id="lightboxImg" src="" alt="" class="mx-auto rounded-lg shadow-2xl max-h-[80vh]" />
+      <p id="lightboxCaption" class="mt-4 text-white text-sm opacity-90"></p>
+      <a id="lightboxOpen" href="#" target="_blank" class="mt-4 inline-block text-sm text-yellow-400 hover:underline">Megnyitás eredeti méretben</a>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      const form = document.querySelector('form[action="https://formspree.io/f/mykpbndb"]');
+      if (form) {
+        const status = document.createElement('div');
+        status.className = 'mt-4 text-center';
+        form.appendChild(status);
+
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+
+          const submitBtn = form.querySelector('button[type="submit"]');
+          const originalText = submitBtn ? submitBtn.innerHTML : null;
+          if (submitBtn) { submitBtn.disabled = true; submitBtn.innerHTML = 'Küldés...'; }
+
+          try {
+            // Ensure the reply-to header is populated so Formspree can set the reply email
+            const replyInput = form.querySelector('input[name="_replyto"]');
+            const emailInput = form.querySelector('input[name="email"]');
+            if (replyInput && emailInput) replyInput.value = emailInput.value;
+
+            const data = new FormData(form);
+            const res = await fetch(form.action, {
+              method: 'POST',
+              headers: { 'Accept': 'application/json' },
+              body: data
+            });
+
+            if (res.ok) {
+              status.innerHTML = '<p class="text-green-400 font-semibold">Köszönjük! Az ajánlatkérés sikeresen elküldve.</p>';
+              form.reset();
+            } else {
+              const err = await res.json();
+              status.innerHTML = '<p class="text-red-400 font-semibold">Hiba történt: ' + (err?.error || 'Kérjük próbálja meg később.') + '</p>';
+            }
+          } catch (error) {
+            status.innerHTML = '<p class="text-red-400 font-semibold">Hálózati hiba: kérjük próbálja újra.</p>';
+          } finally {
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = originalText; }
+          }
+        });
+      }
+
+      const links = document.querySelectorAll('a[href^="#"]');
+      links.forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('href').substring(1);
+          const target = document.getElementById(targetId);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+
+      // Dynamic hover effects for gallery
+      const galleryItems = document.querySelectorAll('.group.relative.aspect-square');
+      galleryItems.forEach(item => {
+        item.addEventListener('mouseenter', () => {
+          const img = item.querySelector('img');
+          if (img) img.style.transform = 'scale(1.1)';
+        });
+        item.addEventListener('mouseleave', () => {
+          const img = item.querySelector('img');
+          if (img) img.style.transform = 'scale(1)';
+        });
+      });
+
+      // Ensure clicking anywhere on the gallery card opens the lightbox (overlay won't block clicks now)
+      const galleryGroups = document.querySelectorAll('.group.relative.aspect-square');
+      galleryGroups.forEach((group) => {
+        group.addEventListener('click', (e) => {
+          // Ignore clicks on the prev/next buttons inside the lightbox if they bubble (they call stopPropagation), but safe-guard here
+          const img = group.querySelector('img.openable');
+          if (!img) return;
+          const idx = galleryImgs.indexOf(img);
+          if (idx !== -1) openLightbox(idx);
+        });
+      });
+
+      // Mobile menu toggle
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (mobileBtn && mobileMenu) {
+        mobileBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+          const icon = mobileBtn.querySelector('lucide-icon');
+          if (mobileMenu.classList.contains('hidden')) {
+            icon.setAttribute('name','menu');
+          } else {
+            icon.setAttribute('name','x');
+          }
+          lucide.createIcons();
+        });
+      }
+
+      // Lightbox functionality (enhanced)
+      const lightbox = document.getElementById('lightbox');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxOpen = document.getElementById('lightboxOpen');
+      const lightboxPrev = document.getElementById('lightboxPrev');
+      const lightboxNext = document.getElementById('lightboxNext');
+      const lightboxClose = document.getElementById('lightboxClose');
+
+      const galleryImgs = Array.from(document.querySelectorAll('img.openable'));
+      let currentIndex = -1;
+
+      // If there's a hero open button, wire it to open the hero image (which is added as a hidden openable image)
+      const heroBtn = document.getElementById('openHeroImg');
+      const heroImgEl = document.getElementById('heroOpenImg');
+      if (heroBtn && heroImgEl) {
+        heroBtn.addEventListener('click', () => {
+          const idx = galleryImgs.indexOf(heroImgEl);
+          if (idx !== -1) openLightbox(idx);
+          else {
+            // fallback: open direct
+            lightboxImg.src = heroImgEl.src;
+            if (lightboxCaption) lightboxCaption.textContent = heroImgEl.alt || '';
+            lightbox.classList.remove('hidden'); lightbox.classList.add('flex');
+          }
+        });
+      }
+
+      function openLightbox(index) {
+        if (index < 0 || index >= galleryImgs.length) return;
+        const img = galleryImgs[index];
+        lightboxImg.src = img.src;
+        if (lightboxCaption) lightboxCaption.textContent = img.alt || '';
+        if (lightboxOpen) { lightboxOpen.href = img.src; }
+        currentIndex = index;
+        lightbox.classList.remove('hidden');
+        lightbox.classList.add('flex');
+      }
+
+      galleryImgs.forEach((img, i) => {
+        img.style.cursor = 'zoom-in';
+        img.addEventListener('click', () => openLightbox(i));
+      });
+
+      if (lightboxPrev) lightboxPrev.addEventListener('click', (e) => { e.stopPropagation(); openLightbox((currentIndex - 1 + galleryImgs.length) % galleryImgs.length); });
+      if (lightboxNext) lightboxNext.addEventListener('click', (e) => { e.stopPropagation(); openLightbox((currentIndex + 1) % galleryImgs.length); });
+
+      if (lightboxClose) lightboxClose.addEventListener('click', () => { lightbox.classList.remove('flex'); lightbox.classList.add('hidden'); if (lightboxCaption) lightboxCaption.textContent = ''; });
+      if (lightbox) lightbox.addEventListener('click', (e) => { if (e.target === lightbox) { lightbox.classList.remove('flex'); lightbox.classList.add('hidden'); if (lightboxCaption) lightboxCaption.textContent = ''; } });
+
+      document.addEventListener('keydown', (e) => {
+        if (!lightbox || lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') { lightbox.classList.remove('flex'); lightbox.classList.add('hidden'); }
+        if (e.key === 'ArrowLeft') { openLightbox((currentIndex - 1 + galleryImgs.length) % galleryImgs.length); }
+        if (e.key === 'ArrowRight') { openLightbox((currentIndex + 1) % galleryImgs.length); }
+      });
+
+    });
+  </script>
+</body>
+</html>
